@@ -1,0 +1,919 @@
+@prefix : <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.opengis.net/ont/geosparql> a owl:Ontology ;
+    <http://purl.org/dc/terms/replaces> <http://www.opengis.net/ont/geosparql/1.0> ;
+    <http://purl.org/vocab/vann/preferredNamespacePrefix> "geo" ;
+    <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ;
+    rdfs:member :Feature ,
+        :Geometry ,
+        :SpatialObject ,
+        :asDGGS ,
+        :asGML ,
+        :asGeoJSON ,
+        :asKML ,
+        :asWKT ,
+        :coordinateDimension ,
+        :defaultGeometry ,
+        :dimension ,
+        :ehContains ,
+        :ehCoveredBy ,
+        :ehCovers ,
+        :ehDisjoint ,
+        :ehEquals ,
+        :ehInside ,
+        :ehMeet ,
+        :ehOverlap ,
+        :hasArea ,
+        :hasBoundingBox ,
+        :hasCentroid ,
+        :hasDefaultGeometry ,
+        :hasGeometry ,
+        :hasLength ,
+        :hasMetricArea ,
+        :hasMetricLength ,
+        :hasMetricPerimeterLength ,
+        :hasMetricSize ,
+        :hasMetricSpatialAccuracy ,
+        :hasMetricSpatialResolution ,
+        :hasMetricVolume ,
+        :hasPerimeterLength ,
+        :hasSerialization ,
+        :hasSize ,
+        :hasSpatialAccuracy ,
+        :hasSpatialResolution ,
+        :hasVolume ,
+        :isEmpty ,
+        :isSimple ,
+        :rcc8dc ,
+        :rcc8ec ,
+        :rcc8eq ,
+        :rcc8ntpp ,
+        :rcc8ntppi ,
+        :rcc8po ,
+        :rcc8tpp ,
+        :rcc8tppi ,
+        :sfContains ,
+        :sfCrosses ,
+        :sfDisjoint ,
+        :sfEquals ,
+        :sfIntersects ,
+        :sfOverlaps ,
+        :sfTouches ,
+        :sfWithin ,
+        :spatialDimension ;
+    owl:versionInfo "1.1.1 - 2026-02 - minor metadata changes to ensure Rainbow display\n\n1.1 - version as originally published with GeoSPARQL 1.1\n" ;
+    owl:versionIRI :1.1 ;
+    schema:citation "http://www.opengis.net/doc/IS/geosparql/1.1"^^xsd:anyURI ;
+    schema:contributor <https://orcid.org/0000-0002-3313-924X> ,
+        <https://orcid.org/0000-0002-8742-7730> ,
+        <https://orcid.org/0000-0002-9499-5840> ,
+        <https://orcid.org/0000-0003-1988-462X> ,
+        <https://orcid.org/0000-0003-3789-2260> ,
+        <mailto:john.herring@oracle.com> ,
+        <mailto:joseph.abhayaratna@geoscape.com.au> ,
+        <ttps://orcid.org/0000-0002-3884-3420> ;
+    schema:copyrightNotice "(c) 2021 Open Geospatial Consortium" ;
+    schema:creator <https://defs.opengis.net/org/geosparql-swg> ;
+    schema:dateCreated "2020-09-09"^^xsd:date ;
+    schema:dateIssued "2025-11-19"^^xsd:date ;
+    schema:dateModified "2021-10-27"^^xsd:date ;
+    schema:description "An RDF/OWL vocabulary for representing spatial information"@en ;
+    schema:license <http://purl.org/NET/rdflicense/:APACHE2.0> ;
+    schema:name "GeoSPARQL Ontology" ;
+    schema:publisher <https://defs.opengis.net/org/ogc> .
+
+_:b1_jh68x a owl:Restriction ;
+    owl:allValuesFrom :Feature ;
+    owl:onProperty rdfs:member .
+
+_:b2_aqrlz a owl:Restriction ;
+    owl:allValuesFrom :Geometry ;
+    owl:onProperty rdfs:member .
+
+_:b3_qj0v1 a owl:Restriction ;
+    owl:allValuesFrom :SpatialObject ;
+    owl:onProperty rdfs:member .
+
+<http://ontology.eil.utoronto.ca/icity/TransportationSystem#hasLaneCapacity> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#Arc> ;
+    rdfs:range xsd:integer .
+
+<http://rmit.org/srto> <http://purl.org/dc/terms/title> "Transport Ontology" .
+
+<http://rmit.org/srto#accessibility> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#AcessRestriction> ;
+    rdfs:range xsd:string .
+
+<http://rmit.org/srto#AcessRestriction> a owl:Class ;
+    rdfs:subClassOf <http://rmit.org/srto#Restriction> .
+
+<http://rmit.org/srto#Arc> a owl:Class .
+
+<http://rmit.org/srto#containsArc> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Link> ;
+    rdfs:range <http://rmit.org/srto#Arc> .
+
+<http://rmit.org/srto#containsLink> a owl:ObjectProperty ;
+    rdfs:range <http://rmit.org/srto#Link> .
+
+<http://rmit.org/srto#containsNode> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Junction> ;
+    rdfs:range <http://rmit.org/srto#Node> .
+
+<http://rmit.org/srto#endNode> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Arc> ;
+    rdfs:range <http://rmit.org/srto#Node> .
+
+<http://rmit.org/srto#flowCapacity> a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+<http://rmit.org/srto#hasAccessRestriction> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Arc> ;
+    rdfs:range <http://rmit.org/srto#AcessRestriction> .
+
+<http://rmit.org/srto#hasDirection> a owl:ObjectProperty .
+
+<http://rmit.org/srto#hasInfrastructureAsset> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Link> .
+
+<http://rmit.org/srto#hasLinkRestriction> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Link> ;
+    rdfs:range <http://rmit.org/srto#LinkRestriction> .
+
+<http://rmit.org/srto#hasSpeedLimit> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Arc> ;
+    rdfs:range xsd:integer .
+
+<http://rmit.org/srto#hasTrafficFlow> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Link> .
+
+<http://rmit.org/srto#hasTurnRestriction> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Node> ;
+    rdfs:range <http://rmit.org/srto#TurnRestriction> .
+
+<http://rmit.org/srto#heightLimit> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#LinkRestriction> ;
+    rdfs:range xsd:string .
+
+<http://rmit.org/srto#Intersection> a owl:Class ;
+    rdfs:subClassOf <http://rmit.org/srto#Junction> .
+
+<http://rmit.org/srto#Junction> a owl:Class ;
+    rdfs:subClassOf :Feature .
+
+<http://rmit.org/srto#Link> a owl:Class ;
+    rdfs:subClassOf :Feature .
+
+<http://rmit.org/srto#LinkRestriction> a owl:Class ;
+    rdfs:subClassOf <http://rmit.org/srto#Restriction> .
+
+<http://rmit.org/srto#locatedAtNode> a owl:ObjectProperty ;
+    rdfs:range <http://rmit.org/srto#Node> .
+
+<http://rmit.org/srto#maneuverRestriction> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#TurnRestriction> ;
+    rdfs:range xsd:string .
+
+<http://rmit.org/srto#movementFrom> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#TurnRestriction> ;
+    rdfs:range <http://rmit.org/srto#Arc> .
+
+<http://rmit.org/srto#movementTowards> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#TurnRestriction> ;
+    rdfs:range <http://rmit.org/srto#Arc> .
+
+<http://rmit.org/srto#Node> a owl:Class .
+
+<http://rmit.org/srto#pfi> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#Node> ,
+        <http://rmit.org/srto#Link> ;
+    rdfs:range xsd:integer .
+
+<http://rmit.org/srto#Restriction> a owl:Class .
+
+<http://rmit.org/srto#startNode> a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Arc> ;
+    rdfs:range <http://rmit.org/srto#Node> .
+
+<http://rmit.org/srto#transportationMode> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#AcessRestriction> ,
+        <http://rmit.org/srto#TurnRestriction> ;
+    rdfs:range xsd:string .
+
+<http://rmit.org/srto#TurnRestriction> a owl:Class ;
+    rdfs:subClassOf <http://rmit.org/srto#Restriction> .
+
+<http://rmit.org/srto#ufi> a owl:DatatypeProperty ;
+    rdfs:comment "ufi (unique feature identifier) represents the VicMap UFI (unique feature identifier) for this node or link" ;
+    rdfs:domain <http://rmit.org/srto#Node> ,
+        <http://rmit.org/srto#Link> ;
+    rdfs:label "ufi (unique feature identifier)" ;
+    rdfs:range xsd:integer ;
+    <http://www.w3.org/2004/02/skos/core#definition> "indicates same as unique feature identifier for VicMap for this node and link" .
+
+<http://rmit.org/srto#unmaintained> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#LinkRestriction> ;
+    rdfs:range xsd:boolean .
+
+<http://rmit.org/srto#weightLimit> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#LinkRestriction> ;
+    rdfs:range xsd:string .
+
+:1.1 schema:name "1.1" .
+
+:asDGGS a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-as-dggs-literal> ;
+    rdfs:subPropertyOf :hasSerialization ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ;
+    schema:description "The Discrete Global Grid System (DGGS) serialization of a Geometry"@en ;
+    schema:name "as DGGS"@en .
+
+:asGeoJSON a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-as-geojson-literal> ;
+    rdfs:seeAlso <https://tools.ietf.org/html/rfc7946> ;
+    rdfs:subPropertyOf :hasSerialization ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ;
+    schema:description "The GeoJSON serialization of a Geometry"@en ;
+    schema:name "as GeoJSON"@en .
+
+:asGML a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-as-gml-literal> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-as-gml-literal> ;
+    rdfs:subPropertyOf :hasSerialization ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ;
+    schema:description "The GML serialization of a Geometry"@en ;
+    schema:name "as GML"@en .
+
+:asKML a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-as-kml-literal> ;
+    rdfs:seeAlso <https://www.ogc.org/standards/kml> ;
+    rdfs:subPropertyOf :hasSerialization ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ;
+    schema:description "The KML serialization of a Geometry"@en ;
+    schema:name "as KML"@en .
+
+:asWKT a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-as-wkt-literal> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-as-wkt-literal> ;
+    rdfs:subPropertyOf :hasSerialization ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.4> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.5> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.6> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.8> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.1> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.2.1> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.2.2.4> ;
+    schema:description "The WKT serialization of a Geometry"@en ;
+    schema:name "as WKT"@en .
+
+:coordinateDimension a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:integer ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    schema:description "The number of measurements or axes needed to describe the position of this Geometry in a coordinate system."@en ;
+    schema:name "coordinate dimension"@en .
+
+:defaultGeometry a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Feature ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/feature-properties> ;
+    rdfs:range :Geometry ;
+    rdfs:subPropertyOf :hasGeometry ;
+    owl:equivalentProperty :hasDefaultGeometry ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.2.1> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Duplicate properties defaultGeometry and hasDefaultGeometry exist because of an inconsistency between ontology and documentation in GeoSPARQL 1.0. Only hasDefaultGeometry is described in the documention."@en ;
+    schema:description "The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry."@en ;
+    schema:name "default geometry"@en .
+
+:dimension a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:integer ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    schema:description "The topological dimension of this geometric object, which must be less than or equal to the coordinate dimension. In non-homogeneous collections, this will return the largest topological dimension of the contained objects."@en ;
+    schema:name "dimension"@en .
+
+:ehContains a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*TFF*FF*"@en ;
+    schema:name "contains"@en .
+
+:ehCoveredBy a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFF*TFT**"@en ;
+    schema:name "covered by"@en .
+
+:ehCovers a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: T*TFT*FF*"@en ;
+    schema:name "covers"@en .
+
+:ehDisjoint a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    owl:equivalentProperty :sfDisjoint ;
+    schema:description "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FF*FF****"@en ;
+    schema:name "disjoint"@en .
+
+:ehEquals a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    owl:equivalentProperty :sfEquals ;
+    schema:description "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"@en ;
+    schema:name "equals"@en .
+
+:ehInside a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFF*FFT**"@en ;
+    schema:name "inside"@en .
+
+:ehMeet a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    owl:equivalentProperty :sfTouches ;
+    schema:description "States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****"@en ;
+    schema:name "meet"@en .
+
+:ehOverlap a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/eh-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/eh-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**"@en ;
+    schema:name "overlap"@en .
+
+:Feature a owl:Class ,
+        rdfs:Class ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/core/feature-class> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/core/feature-class> ;
+    rdfs:subClassOf :SpatialObject ;
+    owl:disjointWith :Geometry ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.1> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.4> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.5> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.6> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.7> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.8> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.9> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ;
+    <http://www.w3.org/2004/02/skos/core#note> "A Feature represents a uniquely identifiable phenomenon, for example a river or an apple. While such phenomena (and therefore the Features used to represent them) are bounded, their boundaries may be crisp (e.g., the declared boundaries of a state), vague (e.g., the delineation of a valley versus its neighboring mountains), and change with time (e.g., a storm front). While discrete in nature, Features may be created from continuous observations, such as an isochrone that determines the region that can be reached by ambulance within 5 minutes."@en ;
+    schema:description "A discrete spatial phenomenon in a universe of discourse."@en ;
+    schema:name "Feature"@en .
+
+:Geometry a owl:Class ,
+        rdfs:Class ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-class> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-class> ;
+    rdfs:subClassOf :SpatialObject ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.4> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.5> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.6> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.8> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.1> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Geometry can be used as a representation of the shape, extent or location of a Feature and may exist as a self-contained entity."@en ;
+    schema:description "A coherent set of direct positions in space. The positions are held within a Spatial Reference System (SRS)."@en ;
+    schema:name "Geometry"@en .
+
+:hasArea a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:subPropertyOf :hasSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.4> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    schema:description "The area of a Spatial Object."@en ;
+    schema:name "has area"@en .
+
+:hasBoundingBox a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Feature ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/feature-properties> ;
+    rdfs:range :Geometry ;
+    rdfs:subPropertyOf :hasGeometry ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    <http://www.w3.org/2004/02/skos/core#scopeNote> "The target is a Geometry that defines a rectilinear region whose edges are aligned with the axes of the coordinate reference system, which exactly contains the Feature, for example an instance of http://www.opengis.net/ont/sf#envelope."@en ;
+    schema:description "The minimum or smallest bounding or enclosing box of a given Feature."@en ;
+    schema:name "has bounding box"@en .
+
+:hasCentroid a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Feature ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/feature-properties> ;
+    rdfs:range :Geometry ;
+    rdfs:subPropertyOf :hasGeometry ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    <http://www.w3.org/2004/02/skos/core#scopeNote> "The target Geometry shall describe a point, for example an instance of http://www.opengis.net/ont/sf#Point."@en ;
+    schema:description "The arithmetic mean position of all the Geometry points of a given Feature."@en ;
+    schema:name "has centroid"@en .
+
+:hasDefaultGeometry a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Feature ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/feature-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/feature-properties> ;
+    rdfs:range :Geometry ;
+    rdfs:subPropertyOf :hasGeometry ;
+    owl:equivalentProperty :defaultGeometry ;
+    <http://www.w3.org/2004/02/skos/core#note> "Duplicate properties defaultGeometry and hasDefaultGeometry exist because of an inconsistency between ontology and documentation in GeoSPARQL 1.0. Only hasDefaultGeometry is described in the documention."@en ;
+    schema:description "The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry."@en ;
+    schema:name "has default geometry"@en .
+
+:hasGeometry a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Feature ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/feature-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/feature-properties> ;
+    rdfs:range :Geometry ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.4> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.5> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.6> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.8> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.4> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.2> ;
+    schema:description "A spatial representation for a given Feature."@en ;
+    schema:name "has geometry"@en .
+
+:hasLength a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:subPropertyOf :hasSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.7> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    schema:description "The length of a Spatial Object."@en ;
+    schema:name "has length"@en .
+
+:hasMetricArea a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :hasMetricSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.9> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.3.3> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    schema:description "The area of a Spatial Object in square meters."@en ;
+    schema:name "has area in square meters"@en .
+
+:hasMetricLength a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :hasMetricSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    schema:description "The length of a Spatial Object in meters."@en ;
+    schema:name "has length in meters"@en .
+
+:hasMetricPerimeterLength a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :hasMetricSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.1.2> ;
+    schema:description "The length of the perimeter of a Spatial Object in meters."@en ;
+    schema:name "has perimeter length in meters"@en .
+
+:hasMetricSize a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:range xsd:double ;
+    schema:description "Subproperties of this property are used to indicate the size of a Spatial Object, as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence. Units are always metric (meter, square meter or cubic meter)."@en ;
+    schema:name "has metric size"@en .
+
+:hasMetricSpatialAccuracy a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:double ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Spatial accuracy is applicable when a Geometry is used to represent a Feature. It is expressed as a distance that indicates the truthfullness of the positions (coordinates) that define the Geometry. In this case accuracy defines a zone surrounding each coordinate within wich the real positions are known to be. The accuracy value defines this zone as a distance from the coordinate(s) in all directions (e.g. a line, a circle or a sphere, depending on spatial dimension)."@en ;
+    schema:description "The positional accuracy of the coordinates of a Geometry in meters."@en ;
+    schema:name "has spatial accuracy in meters"@en .
+
+:hasMetricSpatialResolution a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:double ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.6> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Spatial resolution specifies the level of detail of a Geometry. It the smallest dinstinguishable distance between spatially adjacent coordinates."@en ;
+    schema:description "The spatial resolution of a Geometry in meters."@en ;
+    schema:name "has spatial resolution in meters"@en .
+
+:hasMetricVolume a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :hasMetricSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.2.9> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    schema:description "The volume of a Spatial Object in cubic meters."@en ;
+    schema:name "has volume in cubic meters"@en .
+
+:hasPerimeterLength a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:subPropertyOf :hasSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.1.2> ;
+    schema:description "The length of the perimeter of a Spatial Object."@en ;
+    schema:name "has perimeter length"@en .
+
+:hasRestriction a owl:ObjectProperty ;
+    rdfs:domain <http://rmit.org/srto#Arc> .
+
+:hasSerialization a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range rdfs:Literal ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    schema:description "Connects a Geometry object with its text-based serialization."@en ;
+    schema:name "has serialization"@en .
+
+:hasSize a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/spatial-object-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/spatial-object-properties> ;
+    <http://www.w3.org/2004/02/skos/core#note> "The recommended way to specify size is by using a subproperty of hasMetricSize. Subproperties of hasSize can be used if more complex expressions are necessary, for example if the unit of length can not be converted to meter, or if additional data are needed to describe the measurement or estimate."@en ;
+    schema:description "Subproperties of this property are used to indicate the size of a Spatial Object as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence."@en ;
+    schema:name "has size"@en .
+
+:hasSpatialAccuracy a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Spatial accuracy is applicable when a Geometry is used to represent a Feature. It is expressed as a distance that indicates the truthfullness of the positions (coordinates) that define the Geometry. In this case accuracy defines a zone surrounding each coordinate within wich the real positions are known to be. The accuracy value defines this zone as a distance from the coordinate(s) in all directions (e.g. a line, a circle or a sphere, depending on spatial dimension)."@en ;
+    schema:description "The positional accuracy of the coordinates of a Geometry."@en ;
+    schema:name "has spatial accuracy"@en .
+
+:hasSpatialResolution a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/feature-properties> ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Spatial resolution specifies the level of detail of a Geometry. It the smallest distinguishable distance between spatially adjacent coordinates."@en ;
+    schema:description "The spatial resolution of a Geometry."@en ;
+    schema:name "has spatial resolution"@en .
+
+:hasVolume a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/spatial-object-properties> ;
+    rdfs:subPropertyOf :hasSize ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.2> ;
+    schema:description "The volume of a three-dimensional Spatial Object."@en ;
+    schema:name "has volume"@en .
+
+:isEmpty a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:boolean ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    schema:description "(true) if this geometric object is the empty Geometry. If true, then this geometric object represents the empty point set for the coordinate space."@en ;
+    schema:name "is empty"@en .
+
+:isSimple a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:boolean ;
+    rdfs:seeAlso <https://portal.ogc.org/files/?artifact_id=25355> ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    schema:description "(true) if this geometric object has no anomalous geometric points, such as self intersection or self tangency."@en ;
+    schema:name "is simple"@en .
+
+:rcc8dc a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FFTFFTTTT"@en ;
+    schema:name "disconnected"@en .
+
+:rcc8ec a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FFTFTTTTT"@en ;
+    schema:name "externally connected"@en .
+
+:rcc8eq a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"@en ;
+    schema:name "equals"@en .
+
+:rcc8ntpp a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFFTFFTTT"@en ;
+    schema:name "non-tangential proper part"@en .
+
+:rcc8ntppi a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: TTTFFTFFT"@en ;
+    schema:name "non-tangential proper part inverse"@en .
+
+:rcc8po a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: TTTTTTTTT"@en ;
+    schema:name "partially overlapping"@en .
+
+:rcc8tpp a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFFTTFTTT"@en ;
+    schema:name "tangential proper part"@en .
+
+:rcc8tppi a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: TTTFTTFFT"@en ;
+    schema:name "tangential proper part inverse"@en .
+
+:sfContains a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/rcc8-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/rcc8-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*****FF*"@en ;
+    schema:name "contains"@en .
+
+:sfCrosses a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially crosses the object SpatialObject. DE-9IM: T*T******"@en ;
+    schema:name "crosses"@en .
+
+:sfDisjoint a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    owl:equivalentProperty :ehDisjoint ;
+    schema:description "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FF*FF****"@en ;
+    schema:name "disjoint"@en .
+
+:sfEquals a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    owl:equivalentProperty :ehEquals ;
+    schema:description "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"@en ;
+    schema:name "equals"@en .
+
+:sfIntersects a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is not spatially disjoint from the object SpatialObject. DE-9IM: T******** ^ *T******* ^ ***T***** ^ ****T****"@en ;
+    schema:name "intersects"@en .
+
+:sfOverlaps a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**"@en ;
+    schema:name "overlaps"@en .
+
+:sfTouches a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    owl:equivalentProperty :ehMeet ;
+    schema:description "States that the subject SpatialObject spatially touches the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****"@en ;
+    schema:name "touches"@en .
+
+:sfWithin a owl:ObjectProperty ,
+        rdf:Property ;
+    rdfs:domain :SpatialObject ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/topology-vocab-extension/sf-spatial-relations> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/topology-vocab-extension/sf-spatial-relations> ;
+    rdfs:range :SpatialObject ;
+    rdfs:seeAlso <http://dbpedia.org/resource/DE-9IM> ;
+    schema:description "States that the subject SpatialObject is spatially within the object SpatialObject. DE-9IM: T*F**F***"@en ;
+    schema:name "within"@en .
+
+:spatialDimension a owl:DatatypeProperty ,
+        rdf:Property ;
+    rdfs:domain :Geometry ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/geometry-extension/geometry-properties> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/geometry-extension/geometry-properties> ;
+    rdfs:range xsd:integer ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.2.3> ;
+    schema:description "The number of measurements or axes needed to describe the spatial position of this Geometry in a coordinate system."@en ;
+    schema:name "spatial dimension"@en .
+
+:SpatialObject a owl:Class ,
+        rdfs:Class ;
+    rdfs:isDefinedBy : ,
+        <http://www.opengis.net/spec/geosparql/1.0/req/core/spatial-object-class> ,
+        <http://www.opengis.net/spec/geosparql/1.1/req/core/spatial-object-class> ;
+    <http://www.w3.org/2004/02/skos/core#example> <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.1.1> ,
+        <http://www.opengis.net/doc/IS/geosparql/1.1#B.1.1.1.2> ;
+    <http://www.w3.org/2004/02/skos/core#note> "Subclasses of this class are expected to be used for instance data."@en ;
+    schema:description "Anything spatial (being or having a shape, position or an extent)."@en ;
+    schema:name "Spatial Object"@en .
+
+<https://linked.data.gov.au/def/smurf#varietyOf> a owl:DatatypeProperty ;
+    rdfs:domain <http://rmit.org/srto#Junction> ,
+        <http://rmit.org/srto#Intersection> ;
+    rdfs:range xsd:string .
+
